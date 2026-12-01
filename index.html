@@ -5,28 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DwaMate Ghana</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background: #f2f6fc;
-  color: #17345c;
-}
-header {
-  background: #1455a0;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-main {
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 20px;
-  margin-bottom: 15px;
-  border-radius: 12px;
-}
-h2 { color: #1455a0; }
+body{font-family:Arial;margin:0;background:#f2f6fc;color:#17345c}
+header{background:#1455a0;color:white;padding:22px;text-align:center}
+main{padding:18px}
+.card{background:white;padding:18px;margin-bottom:15px;border-radius:12px}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+button{background:#1455a0;color:white;padding:12px;border:0;border-radius:7px;width:100%}
+#profit{font-size:25px;color:#138447;font-weight:bold}
 </style>
 </head>
 <body>
@@ -36,21 +21,26 @@ h2 { color: #1455a0; }
 </header>
 <main>
 <div class="card">
-<h2>Welcome!</h2>
-<p>Manage your business in one simple place.</p>
+<h2>Business Dashboard</h2>
+<p>Track your daily business money.</p>
 </div>
 <div class="card">
-<h2>Sales</h2>
-<p>Keep track of your daily sales.</p>
-</div>
-<div class="card">
-<h2>Expenses</h2>
-<p>Know where your money goes.</p>
-</div>
-<div class="card">
-<h2>Business Growth</h2>
-<p>Make smarter decisions for your business.</p>
+<h2>Enter Daily Sales</h2>
+<input id="sales" type="number" placeholder="Sales in GH₵">
+<h2>Enter Daily Expenses</h2>
+<input id="expenses" type="number" placeholder="Expenses in GH₵">
+<button onclick="calculate()">Calculate Profit</button>
+<h3>Your Profit</h3>
+<p id="profit">GH₵0.00</p>
 </div>
 </main>
+<script>
+function calculate(){
+let sales=Number(document.getElementById("sales").value);
+let expenses=Number(document.getElementById("expenses").value);
+let profit=sales-expenses;
+document.getElementById("profit").innerText="GH₵"+profit.toFixed(2);
+}
+</script>
 </body>
 </html>
